@@ -1,0 +1,115 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de productos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="~/css/site.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="Js/gestionProductos.js"></script>
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+      <span class="navbar-brand mb-0">GestionProductos.cshtml</span>
+      <span class="navbar-text small">Mid/MidProductos.cs</span>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h1 class="h3 mb-3">Productos</h1>
+    <div id="divMensaje" class="alert d-none" role="alert"></div>
+
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <button type="button" id="btnListar" class="btn btn-primary btn-sm">Listar</button>
+      <button type="button" id="btnListarEliminados" class="btn btn-outline-dark btn-sm">Ver eliminados</button>
+      <button type="button" id="btnCrear" class="btn btn-success btn-sm">Crear</button>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span id="tituloListado">Activos</span>
+        <span class="badge text-bg-light" id="cantidad">0</span>
+      </div>
+      <div class="card-body p-0">
+        <p id="lblVacio" class="text-secondary px-3 py-4 mb-0">Cargando…</p>
+        <div class="table-responsive">
+          <table id="tblProductos" class="table table-hover align-middle mb-0 d-none">
+            <thead class="table-light">
+              <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th class="text-end">Precio</th>
+                <th class="text-end">Stock</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="divProducto" class="modal fade" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="divProductoLabel">Producto</h2>
+          <button type="button" id="btnCerrarProducto" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="hdnOpcion" />
+          <input type="hidden" id="hdnIdProducto" />
+          <div class="mb-3">
+            <label class="form-label" for="txtNombre">Nombre</label>
+            <input type="text" id="txtNombre" class="form-control" maxlength="120" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="txtDescripcion">Descripción</label>
+            <textarea id="txtDescripcion" class="form-control" rows="3" maxlength="500"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="txtPrecio">Precio</label>
+            <input type="number" id="txtPrecio" class="form-control" min="0" step="0.01" />
+          </div>
+          <div class="mb-0">
+            <label class="form-label" for="txtStock">Stock</label>
+            <input type="number" id="txtStock" class="form-control" min="0" step="1" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelarProducto" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="btnGuardarProducto" class="btn btn-primary">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="divEliminar" class="modal fade" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="divEliminarLabel">Eliminar</h2>
+          <button type="button" id="btnCerrarEliminar" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="lblEliminar" class="mb-0"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelarEliminar" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="btnConfirmarEliminar" class="btn btn-danger">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

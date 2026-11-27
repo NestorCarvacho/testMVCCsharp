@@ -1,0 +1,26 @@
+body {
+  background: #f4f6f8;
+}
+
+.json-box {
+  background: #1e2430;
+  color: #d6deeb;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  max-height: 280px;
+  overflow: auto;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+}
+
+.col-desc {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.method-badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+}
